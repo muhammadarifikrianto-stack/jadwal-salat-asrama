@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2A22">
+<meta name="description" content="Jadwal Salat Asrama — Sektor V, Bintaro">
+<title>Jadwal Salat Asrama</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px; /* base dinaikkan agar semua rem lebih besar & jelas */
+}
+
+:root {
+  --ink: #0F2A22;
+  --ink-2: #163D31;
+  --ink-3: #1F5240;
+  --gold: #C9A227;
+  --gold-deep: #9C7A17;
+  --gold-soft: #F1E4B8;
+  --ivory: #FBF8F0;
+  --paper: #FFFFFF;
+  --line: #E1DAC4;
+  --text: #14140F;
+  --text-soft: #4A4A3E;
+  --text-mute: #6C6B5C;
+  --red: #A32A20;
+  --red-soft: #F6DEDA;
+  --green-ok: #1F6B45;
+  --green-soft: #DCEDE2;
+
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --shadow: 0 12px 34px rgba(15,42,34,.09);
+  --shadow-lg: 0 20px 45px rgba(15,42,34,.20);
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--ivory);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  font-size: 1.05rem;
+}
+
+h1, h2, .prayer-name, .next-name, .clock-time, .brand p, .badge-rotasi {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+.tabular, .clock-time, .next-time, .time-value, .countdown-value, .date-value {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(100% - 26px, 980px);
+  margin: auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+  background:
+    radial-gradient(circle at 10% -20%, rgba(201,162,39,.35), transparent 55%),
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+  color: white;
+  padding: 26px 0 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='1.1'%3E%3Cpath d='M42 4 L58 20 L42 36 L26 20 Z'/%3E%3Cpath d='M42 48 L58 64 L42 80 L26 64 Z'/%3E%3Cpath d='M4 42 L20 26 L36 42 L20 58 Z'/%3E%3Cpath d='M48 42 L64 26 L80 42 L64 58 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 84px 84px;
+  pointer-events: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-icon {
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--gold);
+  border-radius: 50% 50% 50% 4px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: rgba(255,255,255,.06);
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  font-size: clamp(1.35rem, 4.4vw, 1.9rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+
+.brand p {
+  margin-top: 4px;
+  color: var(--gold-soft);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .4px;
+}
+
+.clock {
+  text-align: right;
+}
+
+.clock-time {
+  font-size: clamp(1.4rem, 4.6vw, 2rem);
+  font-weight: 700;
+}
+
+.clock-label {
+  font-size: .7rem;
+  color: #C9C7B8;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+  padding: 22px 0 50px;
+}
+
+/* =========================================================
+   SYNC BANNER
+========================================================= */
+
+.sync-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  box-shadow: var(--shadow);
+}
+
+.sync-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green-ok);
+  flex-shrink: 0;
+}
+
+.sync-dot.loading {
+  background: var(--gold);
+  animation: pulse 1s infinite ease-in-out;
+}
+
+.sync-dot.offline {
+  background: var(--red);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.7); }
+}
+
+/* =========================================================
+   DATE CARD
+========================================================= */
+
+.date-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 21px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 16px;
+}
+
+.date-label {
+  color: var(--text-mute);
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.date-value {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.5px;
+  margin-top: 2px;
+}
+
+.date-info {
+  color: var(--text-soft);
+  font-size: .82rem;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   ROTASI MASJID — BANNER HIGHLIGHT
+========================================================= */
+
+.rotasi-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(120deg, var(--gold) 0%, #DFC468 100%);
+  border: 2px solid var(--gold-deep);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 14px 32px rgba(201,162,39,.35);
+}
+
+.rotasi-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.rotasi-text-label {
+  font-size: .74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--ink);
+  opacity: .75;
+}
+
+.rotasi-text-value {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.15rem, 4.5vw, 1.55rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.rotasi-text-value strong {
+  color: var(--red);
+}
+
+/* =========================================================
+   NEXT PRAYER (arch / mihrab shape)
+========================================================= */
+
+.next-card {
+  position: relative;
+  background: linear-gradient(165deg, var(--ink-2) 0%, var(--ink) 75%);
+  color: white;
+  border-radius: var(--radius-xl);
+  padding: 30px 28px 26px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 30px;
+  overflow: hidden;
+  border: 1px solid var(--ink-3);
+}
+
+.next-card::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,162,39,.32) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.next-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.next-label {
+  position: relative;
+  color: var(--gold-soft);
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.next-content {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.next-name {
+  position: relative;
+  font-size: clamp(1.8rem, 7.5vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.next-location {
+  color: #DAD8C8;
+  font-size: .88rem;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.next-time {
+  position: relative;
+  font-size: clamp(2.1rem, 9vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.countdown {
+  border-top: 1px solid rgba(255,255,255,.18);
+  margin-top: 22px;
+  padding-top: 16px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.countdown-label {
+  color: #C9C7B8;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.countdown-value {
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.section-header h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.section-header p {
+  color: var(--text-mute);
+  font-size: .8rem;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* =========================================================
+   SCHEDULE
+========================================================= */
+
+.schedule {
+  display: grid;
+  gap: 14px;
+}
+
+.prayer-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 19px;
+  box-shadow: 0 6px 20px rgba(15,42,34,.04);
+  transition: .2s;
+}
+
+.prayer-card.next {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.prayer-card.passed {
+  opacity: .55;
+}
+
+.prayer-card.presensi-now {
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 28px rgba(201,162,39,.18);
+}
+
+.prayer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+
+.prayer-info {
+  display: flex;
+  gap: 13px;
+}
+
+.prayer-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--ink);
+  color: white;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.prayer-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.location {
+  color: var(--text-soft);
+  font-size: .84rem;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.floor {
+  display: inline-block;
+  margin-top: 8px;
+
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  color: var(--gold-deep);
+
+  padding: 4px 9px;
+  border-radius: 6px;
+
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+.status {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+
+  font-size: .68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status.upcoming {
+  background: white;
+  color: var(--text-soft);
+}
+
+.status.presensi {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.status.late {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: var(--red-soft);
+}
+
+.status.done {
+  color: var(--text-mute);
+}
+
+/* =========================================================
+   TIMES
+========================================================= */
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+
+  margin-top: 18px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--line);
+}
+
+.time {
+  background: var(--ivory);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  padding: 11px 5px;
+}
+
+.time-label {
+  display: block;
+  color: var(--text-mute);
+  font-size: .64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+
+.time-value {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.time.active {
+  background: var(--ink);
+  color: white;
+}
+
+.time.active .time-label {
+  color: var(--gold-soft);
+}
+
+/* =========================================================
+   NOTES
+========================================================= */
+
+.notes {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-top: 30px;
+  box-shadow: var(--shadow);
+}
+
+.notes-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.note {
+  display: flex;
+  gap: 13px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.note:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.note-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+
+  flex-shrink: 0;
+}
+
+.note strong {
+  font-size: .92rem;
+  font-weight: 800;
+}
+
+.note p {
+  color: var(--text-soft);
+  font-size: .82rem;
+  margin-top: 4px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.note p.extra {
+  margin-top: 6px;
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+  text-align: center;
+  color: var(--text-mute);
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 28px 15px 38px;
+}
+
+footer strong {
+  color: var(--ink);
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:600px) {
+
+  html {
+    font-size: 16.5px;
+  }
+
+  .container {
+    width: min(100% - 18px, 980px);
+  }
+
+  .brand-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .rotasi-banner {
+    padding: 15px 16px;
+    gap: 12px;
+  }
+
+  .rotasi-icon-wrap {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .next-card {
+    padding: 26px 18px 20px;
+  }
+
+  .next-content {
+    align-items: center;
+  }
+
+  .time-value {
+    font-size: 1.05rem;
+  }
+
+  .time-label {
+    font-size: .58rem;
+  }
+}
+
+@media(max-width:390px) {
+
+  .header-inner {
+    align-items: flex-start;
+  }
+
+  .date-card {
+    align-items: flex-start;
+  }
+
+  .rotasi-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .prayer-header {
+    flex-direction: column;
+  }
+
+  .status {
+    align-self: flex-start;
+  }
+
+  .next-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="brand-icon">🕌</div>
+      <div>
+        <h1>Jadwal Salat Asrama</h1>
+        <p>Disiplin • Tepat Waktu • Bersama dalam Kebaikan</p>
+      </div>
+    </div>
+
+    <div class="clock">
+      <div class="clock-time" id="clock">00:00:00</div>
+      <div class="clock-label">Waktu Perangkat</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+<div class="sync-banner" id="syncBanner">
+  <span class="sync-dot loading" id="syncDot"></span>
+  <span id="syncText">Menyinkronkan jadwal salat real-time untuk lokasi asrama...</span>
+</div>
+
+<section class="date-card">
+  <div>
+    <div class="date-label">Jadwal Hari Ini</div>
+    <div class="date-value" id="date">-</div>
+    <div class="date-info" id="dateInfo">Jl. Bintaro Utama 3A Sektor V, Pd. Aren, Tangerang Selatan</div>
+  </div>
+</section>
+
+<section class="rotasi-banner">
+  <div class="rotasi-icon-wrap">🕌</div>
+  <div>
+    <div class="rotasi-text-label">Rotasi Masjid Hari Ini</div>
+    <div class="rotasi-text-value" id="rotasiValue">Memuat...</div>
+  </div>
+</section>
+
+<section class="next-card">
+  <div class="next-label">Jadwal Berikutnya</div>
+
+  <div class="next-content">
+    <div>
+      <div class="next-name" id="nextName">-</div>
+      <div class="next-location" id="nextLocation">-</div>
+    </div>
+
+    <div class="next-time tabular" id="nextTime">--:--</div>
+  </div>
+
+  <div class="countdown">
+    <div class="countdown-label">Menuju waktu presensi</div>
+    <div class="countdown-value tabular" id="countdown">--:--:--</div>
+  </div>
+</section>
+
+<div class="section-header">
+  <div>
+    <h2>Jadwal Salat Hari Ini</h2>
+    <p id="sectionSub">Subuh • Maghrib • Isya — masjid mengikuti rotasi hari ganjil/genap</p>
+  </div>
+</div>
+
+<section class="schedule" id="schedule"></section>
+
+<section class="notes">
+  <div class="notes-title">📌 Catatan Asrama</div>
+
+  <div class="note">
+    <div class="note-icon">🕌</div>
+    <div>
+      <strong>1. Rotasi masjid</strong>
+      <p>Lokasi Subuh &amp; Isya bergantian tiap hari: tanggal <strong>ganjil</strong> di Masjid Ash-Shiddiq, tanggal <strong>genap</strong> di Masjid Baitul Maal.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-icon">🩴</div>
+    <div>
+      <strong>2. Alas kaki</strong>
+      <p>Di Masjid Baitul Maal boleh pakai sandal. Di Masjid Ash-Shiddiq wajib sepatu.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-icon">👕</div>
+    <div>
+      <strong>3. Pakaian</strong>
+      <p>Kenakan polo asrama atau pakaian Muslim, sesuai ketentuan asrama.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-icon">⏱️</div>
+    <div>
+      <strong>4. Presensi</strong>
+      <p>Datang sebelum batas waktu presensi. Lewat dari itu, tercatat terlambat.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-icon">🚶</div>
+    <div>
+      <strong>5. Aturan moving</strong>
+      <p>Moving hanya setelah absensi selesai. Berhalangan (mis. ke toilet)? Wajib izin ke komandan lantai atau kerohanian Islam.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <p><strong>Jadwal Salat Asrama</strong></p>
+  <p>Waktu adzan disinkronkan otomatis (Kemenag RI) sesuai lokasi asrama, Sektor V Bintaro.</p>
+  <p style="margin-top:8px;">Semoga Allah memudahkan langkah kita dalam menjaga waktu salat.</p>
+</footer>
+
+<script>
+
+/* =========================================================
+   LOKASI ASRAMA
+   Jl. Bintaro Utama 3A Sektor V, Jurang Manggu Tim.,
+   Kec. Pd. Aren, Kota Tangerang Selatan, Banten 15222
+========================================================= */
+
+const LOKASI = {
+  latitude: -6.2693425,
+  longitude: 106.7330146,
+  label: "Sektor V, Bintaro — Pondok Aren, Tangerang Selatan"
+};
+
+// Metode 20 = Kementerian Agama Republik Indonesia (Kemenag RI)
+const METODE_PERHITUNGAN = 20;
+
+/* =========================================================
+   MASJID & OFFSET PRESENSI
+========================================================= */
+
+const MASJID = {
+  genap: { nama: "Masjid Baitul Maal", singkatan: "MBM" },
+  ganjil: { nama: "Masjid Ash-Shiddiq", singkatan: "MAS" }
+};
+
+// Menit sesudah adzan untuk presensi & keterlambatan, per waktu salat
+const OFFSET = {
+  Subuh:  { presensi: 10, telat: 1 },
+  Maghrib:{ presensi: 3,  telat: 1 },
+  Isya:   { presensi: 5,  telat: 1 }
+};
+
+// Jadwal cadangan (dipakai jika perangkat sedang offline / API gagal diakses)
+const JADWAL_CADANGAN = {
+  Subuh: "04:38",
+  Maghrib: "17:58",
+  Isya: "19:10"
+};
+
+let jadwalAdzanHariIni = null; // diisi dari API atau cadangan
+let modeOffline = false;
+let filterAktif = "all";
+
+
+/* =========================================================
+   UTIL
+========================================================= */
+
+function tanggalHariIni() {
+  return new Date();
+}
+
+function isGanjil(date) {
+  return date.getDate() % 2 === 1;
+}
+
+function kelompokHariIni(date) {
+  return isGanjil(date) ? "ganjil" : "genap";
+}
+
+function timeToMinutes(time) {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+function addMinutesToTime(time, addMin) {
+  const total = timeToMinutes(time) + addMin;
+  const h = Math.floor(((total % 1440) + 1440) % 1440 / 60);
+  const m = ((total % 1440) + 1440) % 1440 % 60;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+}
+
+function getCurrentMinutes() {
+  const now = new Date();
+  return now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+}
+
+function formatTanggalAPI(date) {
+  const d = String(date.getDate()).padStart(2,"0");
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const y = date.getFullYear();
+  return `${d}-${m}-${y}`;
+}
+
+
+/* =========================================================
+   SINKRONISASI WAKTU SALAT (REAL-TIME, BERBASIS LOKASI)
+========================================================= */
+
+async function sinkronkanJadwal() {
+
+  const dot = document.getElementById("syncDot");
+  const text = document.getElementById("syncText");
+
+  dot.className = "sync-dot loading";
+  text.textContent = "Menyinkronkan jadwal salat real-time untuk lokasi asrama...";
+
+  try {
+
+    const tanggal = formatTanggalAPI(tanggalHariIni());
+
+    const url =
+      `https://api.aladhan.com/v1/timings/${tanggal}` +
+      `?latitude=${LOKASI.latitude}&longitude=${LOKASI.longitude}` +
+      `&method=${METODE_PERHITUNGAN}`;
+
+    const res = await fetch(url);
+
+    if (!res.ok) {
+      throw new Error("Gagal mengambil data jadwal salat");
+    }
+
+    const data = await res.json();
+    const t = data.data.timings;
+
+    jadwalAdzanHariIni = {
+      Subuh: t.Fajr.substring(0,5),
+      Maghrib: t.Maghrib.substring(0,5),
+      Isya: t.Isha.substring(0,5)
+    };
+
+    modeOffline = false;
+
+    dot.className = "sync-dot";
+    text.textContent =
+      `Waktu adzan tersinkron real-time (Kemenag RI) • ${LOKASI.label}`;
+
+  } catch (err) {
+
+    jadwalAdzanHariIni = { ...JADWAL_CADANGAN };
+    modeOffline = true;
+
+    dot.className = "sync-dot offline";
+    text.textContent =
+      "Tidak dapat terhubung ke server jadwal salat — menampilkan jadwal cadangan.";
+
+  }
+
+  bangunJadwalHariIni();
+  updateApp();
+
+}
+
+
+/* =========================================================
+   MEMBANGUN JADWAL HARI INI (ROTASI GANJIL/GENAP)
+========================================================= */
+
+let jadwalHariIni = [];
+
+function bangunJadwalHariIni() {
+
+  const now = tanggalHariIni();
+  const kelompok = kelompokHariIni(now);
+  const masjidAktif = MASJID[kelompok];
+
+  const adzanSubuh = jadwalAdzanHariIni.Subuh;
+  const adzanMaghrib = jadwalAdzanHariIni.Maghrib;
+  const adzanIsya = jadwalAdzanHariIni.Isya;
+
+  jadwalHariIni = [
+
+    {
+      prayer: "Subuh",
+      icon: "🌅",
+      location: masjidAktif.nama,
+      floor: kelompok,
+      floorLabel: `Hari ${kelompok === "ganjil" ? "Ganjil" : "Genap"}`,
+      adzan: adzanSubuh,
+      presensi: addMinutesToTime(adzanSubuh, OFFSET.Subuh.presensi),
+      late: addMinutesToTime(adzanSubuh, OFFSET.Subuh.presensi + OFFSET.Subuh.telat)
+    },
+
+    {
+      prayer: "Maghrib",
+      icon: "🌇",
+      location: "Depan lift masing-masing lantai",
+      floor: "all-floor",
+      floorLabel: "ALL",
+      adzan: adzanMaghrib,
+      presensi: addMinutesToTime(adzanMaghrib, OFFSET.Maghrib.presensi),
+      late: addMinutesToTime(adzanMaghrib, OFFSET.Maghrib.presensi + OFFSET.Maghrib.telat)
+    },
+
+    {
+      prayer: "Isya",
+      icon: "🌙",
+      location: masjidAktif.nama,
+      floor: kelompok,
+      floorLabel: `Hari ${kelompok === "ganjil" ? "Ganjil" : "Genap"}`,
+      adzan: adzanIsya,
+      presensi: addMinutesToTime(adzanIsya, OFFSET.Isya.presensi),
+      late: addMinutesToTime(adzanIsya, OFFSET.Isya.presensi + OFFSET.Isya.telat)
+    }
+
+  ];
+
+  const kelompokLabel = kelompok === "ganjil" ? "GANJIL" : "GENAP";
+
+  const rotasiValue = document.getElementById("rotasiValue");
+  rotasiValue.innerHTML =
+    `Tanggal <strong>${kelompokLabel}</strong> → Subuh &amp; Isya di <strong>${masjidAktif.nama} (${masjidAktif.singkatan})</strong>`;
+
+  const sub = document.getElementById("sectionSub");
+  sub.textContent =
+    `Subuh & Isya di ${masjidAktif.nama} (rotasi hari ${kelompok}) • Maghrib di lantai masing-masing`;
+
+}
+
+
+/* =========================================================
+   CLOCK & DATE
+========================================================= */
+
+function updateClock() {
+
+  const now = new Date();
+
+  const h = String(now.getHours()).padStart(2,"0");
+  const m = String(now.getMinutes()).padStart(2,"0");
+  const s = String(now.getSeconds()).padStart(2,"0");
+
+  document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+
+}
+
+function updateDate() {
+
+  const now = new Date();
+
+  const formatted = new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(now);
+
+  document.getElementById("date").textContent = formatted;
+
+}
+
+
+/* =========================================================
+   STATUS & JADWAL BERIKUTNYA
+========================================================= */
+
+function getStatus(item) {
+
+  const now = getCurrentMinutes();
+  const presensi = timeToMinutes(item.presensi);
+  const late = timeToMinutes(item.late);
+
+  if (now < presensi) {
+    return { type: "upcoming", label: "Belum waktunya" };
+  }
+
+  if (now >= presensi && now < late) {
+    return { type: "presensi", label: "Waktu presensi" };
+  }
+
+  return { type: "late", label: "Terlambat" };
+
+}
+
+function getNextPrayer() {
+
+  const now = getCurrentMinutes();
+
+  return jadwalHariIni
+    .filter(item => timeToMinutes(item.presensi) > now)
+    .sort((a,b) => timeToMinutes(a.presensi) - timeToMinutes(b.presensi))[0];
+
+}
+
+function updateNextPrayer() {
+
+  if (!jadwalHariIni.length) return;
+
+  const next = getNextPrayer();
+
+  if (!next) {
+
+    document.getElementById("nextName").textContent = "Selesai";
+    document.getElementById("nextLocation").textContent = "Seluruh jadwal hari ini telah selesai.";
+    document.getElementById("nextTime").textContent = "✓";
+    document.getElementById("countdown").textContent = "Sampai jadwal berikutnya.";
+
+    return;
+
+  }
+
+  document.getElementById("nextName").textContent = `Shalat ${next.prayer}`;
+  document.getElementById("nextLocation").textContent = `🕌 ${next.location} • ${next.floorLabel}`;
+  document.getElementById("nextTime").textContent = next.presensi;
+
+  const now = new Date();
+  const target = new Date();
+  const [hours, minutes] = next.presensi.split(":").map(Number);
+
+  target.setHours(hours, minutes, 0, 0);
+
+  const diff = Math.max(0, target.getTime() - now.getTime());
+  const totalSeconds = Math.floor(diff / 1000);
+
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+
+  document.getElementById("countdown").textContent =
+    `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+
+}
+
+
+/* =========================================================
+   RENDER JADWAL
+========================================================= */
+
+function renderSchedule() {
+
+  const container = document.getElementById("schedule");
+
+  if (!jadwalHariIni.length) return;
+
+  const next = getNextPrayer();
+
+  container.innerHTML = "";
+
+  jadwalHariIni.forEach(item => {
+
+    const status = getStatus(item);
+    const isNext = next === item;
+
+    const card = document.createElement("article");
+    card.className = "prayer-card";
+
+    if (isNext) card.classList.add("next");
+    if (status.type === "late") card.classList.add("passed");
+    if (status.type === "presensi") card.classList.add("presensi-now");
+
+    card.innerHTML = `
+
+      <div class="prayer-header">
+
+        <div class="prayer-info">
+
+          <div class="prayer-icon">${item.icon}</div>
+
+          <div>
+            <div class="prayer-name">Shalat ${item.prayer}</div>
+            <div class="location">🕌 ${item.location}</div>
+            <span class="floor">${item.floorLabel}</span>
+          </div>
+
+        </div>
+
+        <div class="status ${status.type}">${status.label}</div>
+
+      </div>
+
+      <div class="times">
+
+        <div class="time">
+          <span class="time-label">🔊 Adzan</span>
+          <span class="time-value tabular">${item.adzan}</span>
+        </div>
+
+        <div class="time ${status.type === "presensi" ? "active" : ""}">
+          <span class="time-label">⏱️ Presensi</span>
+          <span class="time-value tabular">${item.presensi}</span>
+        </div>
+
+        <div class="time ${status.type === "late" ? "active" : ""}">
+          <span class="time-label">🚫 Terlambat</span>
+          <span class="time-value tabular">${item.late}</span>
+        </div>
+
+      </div>
+
+    `;
+
+    container.appendChild(card);
+
+  });
+
+}
+
+
+/* =========================================================
+   LOOP UTAMA
+========================================================= */
+
+function updateApp() {
+  updateClock();
+  updateDate();
+  updateNextPrayer();
+  renderSchedule();
+}
+
+sinkronkanJadwal();
+
+setInterval(updateClock, 1000);
+setInterval(updateNextPrayer, 1000);
+setInterval(renderSchedule, 30000);
+setInterval(updateDate, 60000);
+
+// Sinkronkan ulang jadwal setiap pergantian hari (cek tiap menit)
+let tanggalTerakhir = new Date().getDate();
+setInterval(() => {
+  const tanggalSekarang = new Date().getDate();
+  if (tanggalSekarang !== tanggalTerakhir) {
+    tanggalTerakhir = tanggalSekarang;
+    sinkronkanJadwal();
+  }
+}, 60000);
+
+</script>
+
+</body>
+</html>
